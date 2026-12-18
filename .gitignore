@@ -1,0 +1,12 @@
+# Cache e file personali del pannello (di norma in ~/.claude, qui per sicurezza)
+strumenti-cache/
+strumenti-profilo.md
+# Impostazioni locali di Claude Code
+.claude/
+*.local.json
+# Tipi generati da Claude Code (hanno anche un .gitignore proprio)
+.claude-plugin/types/
+# Dipendenze e file di sistema
+node_modules/
+.DS_Store
+Thumbs.db

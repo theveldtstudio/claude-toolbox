@@ -1,0 +1,9 @@
+{
+  "name": "pannello-strumenti",
+  "version": "1.3.0",
+  "description": "Pannello /toolbox: skill, plugin e connettori con stato, interruttori di progetto, descrizioni tradotte e consigli",
+  "license": "MIT",
+  "author": { "name": "theveldtstudio" },
+  "repository": "https://github.com/theveldtstudio/claude-toolbox",
+  "types": "./types/index.d.ts"
+}
