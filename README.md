@@ -65,7 +65,7 @@ Il repository è sia il plugin sia un marketplace (`claude-toolbox`). In Claude 
 
 ```
 /plugin marketplace add theveldtstudio/claude-toolbox
-/plugin install pannello-strumenti@claude-toolbox
+/plugin install toolbox@claude-toolbox
 ```
 
 Poi apri una nuova sessione e lancia `/toolbox`.
@@ -146,7 +146,7 @@ The repository is both the plugin and a marketplace (`claude-toolbox`). In Claud
 
 ```
 /plugin marketplace add theveldtstudio/claude-toolbox
-/plugin install pannello-strumenti@claude-toolbox
+/plugin install toolbox@claude-toolbox
 ```
 
 Then start a new session and run `/toolbox`.

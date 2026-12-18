@@ -21,7 +21,7 @@ export type Inventario = {
 
 declare module 'claude-code' {
   interface PluginState {
-    'pannello-strumenti': {
+    'toolbox': {
       inventario: Shaped<Inventario>
       richiesta: Shaped<Toggle | null>
       filtro: Shaped<string>

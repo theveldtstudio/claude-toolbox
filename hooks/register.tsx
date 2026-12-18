@@ -13,23 +13,23 @@ import { applyToggle, parseSkill, readLocal } from './lib'
 
 const PANE = 'strumenti'
 const LOCAL = '.claude/settings.local.json'
-const inventario = atom({ plugin: 'pannello-strumenti', key: 'inventario' } as const,
+const inventario = atom({ plugin: 'toolbox', key: 'inventario' } as const,
   { skills: [], pluginKeys: {}, pluginDescr: {}, local: { plugins: {}, denied: [] } } as Inventario, { shape: 'inv-2' })
-const richiesta = atom({ plugin: 'pannello-strumenti', key: 'richiesta' } as const,
+const richiesta = atom({ plugin: 'toolbox', key: 'richiesta' } as const,
   null as Toggle | null, { shape: 'req-1' })
-const filtro = atom({ plugin: 'pannello-strumenti', key: 'filtro' } as const, '', { shape: 'f-1' })
-const aperti = atom({ plugin: 'pannello-strumenti', key: 'aperti' } as const, {} as Record<string, boolean>, { shape: 'a-1' })
-const lingua = atom({ plugin: 'pannello-strumenti', key: 'lingua' } as const, 'en' as 'it' | 'en', { shape: 'l-1' })
+const filtro = atom({ plugin: 'toolbox', key: 'filtro' } as const, '', { shape: 'f-1' })
+const aperti = atom({ plugin: 'toolbox', key: 'aperti' } as const, {} as Record<string, boolean>, { shape: 'a-1' })
+const lingua = atom({ plugin: 'toolbox', key: 'lingua' } as const, 'en' as 'it' | 'en', { shape: 'l-1' })
 // Traduzioni della lingua scelta, come nel file di cache: id → { originale, traduzione }.
-const traduzioni = atom({ plugin: 'pannello-strumenti', key: 'traduzioni' } as const, {} as Cache, { shape: 'tr-1' })
+const traduzioni = atom({ plugin: 'toolbox', key: 'traduzioni' } as const, {} as Cache, { shape: 'tr-1' })
 // Profilo unito (automatico + file facoltativo) e se il modello lo sta ricavando adesso.
-const profilo = atom({ plugin: 'pannello-strumenti', key: 'profilo' } as const,
+const profilo = atom({ plugin: 'toolbox', key: 'profilo' } as const,
   { capendo: false, p: null } as { capendo: boolean; p: Profilo | null }, { shape: 'p-2' })
-const consigli = atom({ plugin: 'pannello-strumenti', key: 'consigli' } as const,
+const consigli = atom({ plugin: 'toolbox', key: 'consigli' } as const,
   { stato: 'vuoto', voci: [] } as { stato: 'vuoto' | 'inCorso' | 'pronti' | 'errore'; voci: Consiglio[] }, { shape: 'c-1' })
-const nascosti = atom({ plugin: 'pannello-strumenti', key: 'nascosti' } as const, [] as string[], { shape: 'n-1' })
-const daInstallare = atom({ plugin: 'pannello-strumenti', key: 'daInstallare' } as const, null as Consiglio | null, { shape: 'i-1' })
-const vista = atom({ plugin: 'pannello-strumenti', key: 'vista' } as const, 'funzione' as 'funzione' | 'plugin', { shape: 'v-1' })
+const nascosti = atom({ plugin: 'toolbox', key: 'nascosti' } as const, [] as string[], { shape: 'n-1' })
+const daInstallare = atom({ plugin: 'toolbox', key: 'daInstallare' } as const, null as Consiglio | null, { shape: 'i-1' })
+const vista = atom({ plugin: 'toolbox', key: 'vista' } as const, 'funzione' as 'funzione' | 'plugin', { shape: 'v-1' })
 
 const leggi = async ($: EngineInterface, file: string) => ((await $.fs.exists(file)) ? await $.fs.read(file) : undefined)
 

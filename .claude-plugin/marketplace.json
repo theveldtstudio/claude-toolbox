@@ -2,5 +2,5 @@
   "name": "claude-toolbox",
   "owner": { "name": "theveldtstudio" },
   "description": "Pannello /toolbox per Claude Code: skill, plugin e connettori in un pannello, con interruttori per progetto. / The /toolbox panel for Claude Code.",
-  "plugins": [{ "name": "pannello-strumenti", "source": "./" }]
+  "plugins": [{ "name": "toolbox", "source": "./" }]
 }

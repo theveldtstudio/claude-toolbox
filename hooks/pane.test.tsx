@@ -1,7 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
 const PANE = {
-  plugin: 'pannello-strumenti', component: 'Pane', requestId: 'strumenti',
+  plugin: 'toolbox', component: 'Pane', requestId: 'strumenti',
   props: { title: 'Strumenti', isFocused: false, bodyColumns: 80, placement: 'dock', scroll: { offset: 0, bodyRows: 40 }, view: {} },
 } as const
 
