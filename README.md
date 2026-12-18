@@ -1,84 +1,4 @@
-# Pannello strumenti
-
-*[English below](#english)*
-
-Un pannello dentro Claude Code, accanto alla sessione, aperto con il comando `/toolbox`. Il vecchio nome `/strumenti` funziona ancora per un po'.
-
-## Cosa fa
-- Elenca **skill**, **plugin**, **connettori** (server MCP) e **comandi**, divisi in gruppi richiudibili con il conteggio di quelli attivi. Le skill sono divise in: del progetto, globali, da plugin.
-- Lancia una skill o un comando con **Usa**.
-- Accende o spegne plugin e connettori **per il progetto aperto**, sempre dopo una conferma. Scrive in `.claude/settings.local.json` del progetto e vale dalla sessione successiva.
-- Mostra sotto ogni nome una **descrizione breve nella lingua del pannello**, generata dal modello Haiku. Se la traduzione manca, mostra l'originale.
-- Ha una **ricerca** su nomi, descrizioni originali e descrizioni tradotte.
-- **Consigliate per te**: al massimo 8 plugin non ancora installati, presi dai marketplace già configurati in Claude Code. Per ognuno spiega perché te lo consiglia.
-  - **Installa** chiede sempre conferma, poi esegue `claude plugin install` per il tuo utente.
-  - **Non mi interessa** nasconde il plugin, lo ricorda e insegna al pannello a evitare quelli simili.
-- Ricava da solo un **profilo** di cosa fai ("Ti vedo lavorare su: …"). Il file `~/.claude/strumenti-profilo.md` è facoltativo e serve solo ad aggiungere o correggere voci. Il pulsante **correggi** lo apre.
-- Lingua: l'impostazione `language` di Claude Code, poi la lingua del sistema, altrimenti inglese. Lingue disponibili: italiano e inglese.
-
-## Cosa legge
-- Le cartelle delle skill: `~/.claude/skills`, `.claude/skills` del progetto e quelle dei plugin installati, con il loro `plugin.json`.
-- `~/.claude/plugins/installed_plugins.json`, `known_marketplaces.json` e il file `marketplace.json` di ogni marketplace configurato.
-- `.claude/settings.local.json` del progetto, per gli interruttori.
-- Per il profilo automatico legge solo nomi e statistiche d'uso:
-  - da `~/.claude.json`, solo i conteggi d'uso di skill e plugin e l'elenco delle cartelle dei progetti; tutto il resto del file viene scartato;
-  - da `~/.claude/projects`, solo i nomi delle cartelle e la data dell'ultima modifica, per trovare gli 8 progetti più recenti;
-  - di quei progetti, solo i nomi dei primi 25 file e cartelle principali, più i primi 600 caratteri del loro `CLAUDE.md`;
-  - i primi 1.000 caratteri di `~/.claude/CLAUDE.md`.
-- Per i consigli: il nome della cartella del progetto aperto e i nomi dei suoi primi 40 file e cartelle.
-- **Non legge** le conversazioni né il contenuto degli altri file.
-
-## Cosa manda a Haiku
-Il pannello usa il modello Haiku tramite Claude Code, con il tuo account, come le sessioni normali. Manda solo:
-- **Descrizioni:** nomi e descrizioni di skill, plugin e comandi installati (i primi 600 caratteri di ognuna), per tradurle e assegnare una categoria.
-- **Profilo automatico:** nomi di skill e plugin installati; quante volte hai usato le skill e i plugin più usati; nomi e primi 25 file e cartelle degli 8 progetti più recenti; i primi 600 caratteri del `CLAUDE.md` di quei progetti e i primi 1.000 di `~/.claude/CLAUDE.md`.
-- **Consigli:** il profilo (automatico e scritto a mano), il nome del progetto aperto con i suoi primi 40 nomi di file, l'elenco dei plugin disponibili nei marketplace configurati e quelli che hai nascosto.
-
-Niente conversazioni, niente contenuto dei file oltre all'inizio dei `CLAUDE.md`.
-
-### Disattivare il profilo automatico
-Apri `~/.claude/strumenti-profilo.md` (pulsante **correggi** nel pannello) e scrivi, su una riga a sé fuori dai commenti:
-
-```
-automatico: no
-```
-
-Dalla prossima apertura del pannello il profilo non viene più ricavato e non si manda nulla a Haiku per il profilo, neanche i `CLAUDE.md`. I consigli continuano a usare solo le voci che scrivi tu nel file. Per riaccenderlo togli la riga.
-
-## Cosa scrive
-- `.claude/settings.local.json` del progetto, solo dopo la tua conferma.
-- In `~/.claude/strumenti-cache/`:
-  - `descrizioni-<lingua>.json` per le traduzioni;
-  - `profilo-<lingua>.json` per il profilo automatico;
-  - `consigli-<lingua>.json` per i consigli, divisi per progetto;
-  - `nascosti.json` per i plugin che hai nascosto.
-- `~/.claude/strumenti-profilo.md`, un modello vuoto, solo se non esiste.
-
-## Quanto costa
-Tutte le chiamate usano Haiku con poco ragionamento. Con un abbonamento Claude i token vengono contati nel tuo utilizzo; con una chiave API sono fatturati ai prezzi di Haiku. Ogni aggiornamento scrive nella conversazione una riga grigia con i token usati.
-- **Descrizioni tradotte:** circa 1 centesimo di dollaro la prima volta per ogni lingua. Poi vengono tradotte solo le descrizioni nuove o cambiate. Una descrizione che fallisce 3 volte di fila non viene più ritentata, finché la descrizione originale non cambia.
-- **Profilo automatico:** circa 0,04 centesimi. Si rifà al massimo una volta a settimana, o prima se gli strumenti installati cambiano molto.
-- **Consigli:** circa 0,2 centesimi. Si rifanno al massimo una volta al giorno per progetto, o prima se cambia il profilo.
-
-## Installazione
-Il repository è sia il plugin sia un marketplace (`claude-toolbox`). In Claude Code:
-
-```
-/plugin marketplace add theveldtstudio/claude-toolbox
-/plugin install toolbox@claude-toolbox
-```
-
-Poi apri una nuova sessione e lancia `/toolbox`.
-
-Per aggiornare: `/plugin marketplace update claude-toolbox`, poi apri una nuova sessione.
-
-## Sviluppo
-Dopo aver modificato i file alza `version` in `.claude-plugin/plugin.json`. Controlli: `claude plugin validate .` e `claude plugin test .`.
-
-## Licenza
-MIT, vedi [LICENSE](LICENSE).
-
----
+[English](#english) · [Italiano](#italiano)
 
 <a id="english"></a>
 # Tools panel
@@ -158,3 +78,84 @@ After changing files, raise `version` in `.claude-plugin/plugin.json`. Checks: `
 
 ## License
 MIT, see [LICENSE](LICENSE).
+
+---
+
+<a id="italiano"></a>
+# Pannello strumenti
+
+Un pannello dentro Claude Code, accanto alla sessione, aperto con il comando `/toolbox`. Il vecchio nome `/strumenti` funziona ancora per un po'.
+
+## Cosa fa
+- Elenca **skill**, **plugin**, **connettori** (server MCP) e **comandi**, divisi in gruppi richiudibili con il conteggio di quelli attivi. Le skill sono divise in: del progetto, globali, da plugin.
+- Lancia una skill o un comando con **Usa**.
+- Accende o spegne plugin e connettori **per il progetto aperto**, sempre dopo una conferma. Scrive in `.claude/settings.local.json` del progetto e vale dalla sessione successiva.
+- Mostra sotto ogni nome una **descrizione breve nella lingua del pannello**, generata dal modello Haiku. Se la traduzione manca, mostra l'originale.
+- Ha una **ricerca** su nomi, descrizioni originali e descrizioni tradotte.
+- **Consigliate per te**: al massimo 8 plugin non ancora installati, presi dai marketplace già configurati in Claude Code. Per ognuno spiega perché te lo consiglia.
+  - **Installa** chiede sempre conferma, poi esegue `claude plugin install` per il tuo utente.
+  - **Non mi interessa** nasconde il plugin, lo ricorda e insegna al pannello a evitare quelli simili.
+- Ricava da solo un **profilo** di cosa fai ("Ti vedo lavorare su: …"). Il file `~/.claude/strumenti-profilo.md` è facoltativo e serve solo ad aggiungere o correggere voci. Il pulsante **correggi** lo apre.
+- Lingua: l'impostazione `language` di Claude Code, poi la lingua del sistema, altrimenti inglese. Lingue disponibili: italiano e inglese.
+
+## Cosa legge
+- Le cartelle delle skill: `~/.claude/skills`, `.claude/skills` del progetto e quelle dei plugin installati, con il loro `plugin.json`.
+- `~/.claude/plugins/installed_plugins.json`, `known_marketplaces.json` e il file `marketplace.json` di ogni marketplace configurato.
+- `.claude/settings.local.json` del progetto, per gli interruttori.
+- Per il profilo automatico legge solo nomi e statistiche d'uso:
+  - da `~/.claude.json`, solo i conteggi d'uso di skill e plugin e l'elenco delle cartelle dei progetti; tutto il resto del file viene scartato;
+  - da `~/.claude/projects`, solo i nomi delle cartelle e la data dell'ultima modifica, per trovare gli 8 progetti più recenti;
+  - di quei progetti, solo i nomi dei primi 25 file e cartelle principali, più i primi 600 caratteri del loro `CLAUDE.md`;
+  - i primi 1.000 caratteri di `~/.claude/CLAUDE.md`.
+- Per i consigli: il nome della cartella del progetto aperto e i nomi dei suoi primi 40 file e cartelle.
+- **Non legge** le conversazioni né il contenuto degli altri file.
+
+## Cosa manda a Haiku
+Il pannello usa il modello Haiku tramite Claude Code, con il tuo account, come le sessioni normali. Manda solo:
+- **Descrizioni:** nomi e descrizioni di skill, plugin e comandi installati (i primi 600 caratteri di ognuna), per tradurle e assegnare una categoria.
+- **Profilo automatico:** nomi di skill e plugin installati; quante volte hai usato le skill e i plugin più usati; nomi e primi 25 file e cartelle degli 8 progetti più recenti; i primi 600 caratteri del `CLAUDE.md` di quei progetti e i primi 1.000 di `~/.claude/CLAUDE.md`.
+- **Consigli:** il profilo (automatico e scritto a mano), il nome del progetto aperto con i suoi primi 40 nomi di file, l'elenco dei plugin disponibili nei marketplace configurati e quelli che hai nascosto.
+
+Niente conversazioni, niente contenuto dei file oltre all'inizio dei `CLAUDE.md`.
+
+### Disattivare il profilo automatico
+Apri `~/.claude/strumenti-profilo.md` (pulsante **correggi** nel pannello) e scrivi, su una riga a sé fuori dai commenti:
+
+```
+automatico: no
+```
+
+Dalla prossima apertura del pannello il profilo non viene più ricavato e non si manda nulla a Haiku per il profilo, neanche i `CLAUDE.md`. I consigli continuano a usare solo le voci che scrivi tu nel file. Per riaccenderlo togli la riga.
+
+## Cosa scrive
+- `.claude/settings.local.json` del progetto, solo dopo la tua conferma.
+- In `~/.claude/strumenti-cache/`:
+  - `descrizioni-<lingua>.json` per le traduzioni;
+  - `profilo-<lingua>.json` per il profilo automatico;
+  - `consigli-<lingua>.json` per i consigli, divisi per progetto;
+  - `nascosti.json` per i plugin che hai nascosto.
+- `~/.claude/strumenti-profilo.md`, un modello vuoto, solo se non esiste.
+
+## Quanto costa
+Tutte le chiamate usano Haiku con poco ragionamento. Con un abbonamento Claude i token vengono contati nel tuo utilizzo; con una chiave API sono fatturati ai prezzi di Haiku. Ogni aggiornamento scrive nella conversazione una riga grigia con i token usati.
+- **Descrizioni tradotte:** circa 1 centesimo di dollaro la prima volta per ogni lingua. Poi vengono tradotte solo le descrizioni nuove o cambiate. Una descrizione che fallisce 3 volte di fila non viene più ritentata, finché la descrizione originale non cambia.
+- **Profilo automatico:** circa 0,04 centesimi. Si rifà al massimo una volta a settimana, o prima se gli strumenti installati cambiano molto.
+- **Consigli:** circa 0,2 centesimi. Si rifanno al massimo una volta al giorno per progetto, o prima se cambia il profilo.
+
+## Installazione
+Il repository è sia il plugin sia un marketplace (`claude-toolbox`). In Claude Code:
+
+```
+/plugin marketplace add theveldtstudio/claude-toolbox
+/plugin install toolbox@claude-toolbox
+```
+
+Poi apri una nuova sessione e lancia `/toolbox`.
+
+Per aggiornare: `/plugin marketplace update claude-toolbox`, poi apri una nuova sessione.
+
+## Sviluppo
+Dopo aver modificato i file alza `version` in `.claude-plugin/plugin.json`. Controlli: `claude plugin validate .` e `claude plugin test .`.
+
+## Licenza
+MIT, vedi [LICENSE](LICENSE).
